@@ -491,7 +491,7 @@ def page(key, l):
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{base_url}{PREFIX[x]}{"" if key=="index" else fname}">\n' for x in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{base_url}{"" if key=="index" else fname}">\n'
     nav = "".join(f'<a href="{k}.html"{" class=\"on\" aria-current=\"page\"" if k == key else ""}>{t["nav"][k]}</a>' for k, _ in PAGES[1:])
-    gauge = "".join(f'<li><a href="{k}.html"{" class=\"on\"" if k == key else ""}>{t["gauge"].get(k, t["nav"][k])}<span>{d}</span></a></li>' for k, d in PAGES)
+    gauge = "".join(f'<li data-d="{d.split()[0]}"><a href="{k}.html"{" class=\"on\"" if k == key else ""}><em class="nm">{t["gauge"].get(k, t["nav"][k])}</em><span>{d}</span></a></li>' for k, d in PAGES)
     langs = "".join(f'<a href="{up}{PREFIX[x]}{fname}" hreflang="{x}" lang="{x}" title="{LANG_NAME[x]}"{" aria-current=\"true\" class=\"on\"" if x == l else ""}>{x.upper()}</a>' for x in LANGS)
     idx = [p[0] for p in PAGES].index(key)
     nxt = ""
@@ -531,7 +531,7 @@ def page(key, l):
     </div>
   </div>
 </header>
-<nav class="gauge" aria-hidden="true"><ol><span class="bob"></span>{gauge}</ol></nav>
+<nav class="gauge" aria-hidden="true"><ol><span class="bob"><i class="reading"></i></span>{gauge}</ol></nav>
 <main id="main">
 {content(key, l)}
 {nxt}

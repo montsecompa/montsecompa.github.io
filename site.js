@@ -89,9 +89,33 @@ if ($("#talklist")) {
 const btn=$(".menu-btn"), nav=$("#nav");
 btn.addEventListener("click",()=>{const o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",o);});
 
-// depth gauge marker
-const cur=document.querySelector(".gauge a.on"), bob=$(".gauge .bob");
-if(cur && bob){ const li=cur.parentElement; bob.style.top=(li.offsetTop+li.offsetHeight/2-4)+"px"; }
+// depth gauge: the buoy sinks from this page's depth towards the next page's as you scroll
+const gauge=$(".gauge"), bob=$(".gauge .bob"), reading=$(".gauge .reading");
+if(gauge && bob){
+  const lis=[...gauge.querySelectorAll("li")];
+  const i=Math.max(0, lis.findIndex(li=>li.querySelector("a.on")));
+  const here=lis[i], next=lis[i+1]||here;
+  const d0=+here.dataset.d, d1=+next.dataset.d;
+  const wide=matchMedia("(min-width:1181px)");
+  const place=()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    if(wide.matches){
+      const y0=here.offsetTop+here.offsetHeight/2, y1=next.offsetTop+next.offsetHeight/2;
+      bob.style.left=""; bob.style.top=(y0+(y1-y0)*p-4.5)+"px";
+    }else{
+      const x0=here.offsetLeft, x1=next.offsetLeft;
+      const x=x0+(x1-x0)*p;
+      bob.style.top=""; bob.style.left=x+"px";
+      gauge.classList.toggle("flip", x > gauge.clientWidth-90);
+    }
+    reading.textContent=Math.round(d0+(d1-d0)*p)+" m";
+  };
+  addEventListener("scroll",place,{passive:true});
+  addEventListener("resize",place);
+  wide.addEventListener?.("change",place);
+  place();
+}
 
 // remember the chosen language
 document.querySelectorAll(".langs a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("mc-lang",a.hreflang)}catch(e){}}));
