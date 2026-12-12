@@ -61,7 +61,8 @@ section{padding:72px 0}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cover{width:100%;max-width:min(440px,100%);margin:0 auto}}
 
 /* counters */
-.counters{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.stats{background:var(--aqua);padding:40px 0}
+.counters{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .count{background:#fff;border-radius:16px;padding:12px 18px;min-width:150px;box-shadow:0 6px 18px -12px rgba(0,0,0,.3)}
 .count b{display:block;font-family:Fredoka;font-size:1.9rem;font-weight:600;color:var(--coral);line-height:1.1;font-variant-numeric:tabular-nums}
 .count span{font-size:.88rem;color:var(--muted)}
@@ -159,10 +160,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
         <a class="btn btn-alt" href="#fulleja">📖 Fulleja'l aquí</a>
       </div>
       <p class="small">Descàrrega gratuïta · 28 pàgines · 6 MB · en català</p>
-      <div class="counters" aria-live="polite">
-        <div class="count"><b id="n-visits">…</b><span>visites</span></div>
-        <div class="count"><b id="n-downloads">…</b><span>descàrregues</span></div>
-      </div>
     </div>
     <img class="cover" src="pagines/pagina-01.jpg" alt="Portada del conte: na Marina i en Toni caminen per la vorera de la mar al capvespre" width="900" height="900">
   </div>
@@ -344,12 +341,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     </div>
   </div>
 </section>
+
+<section class="stats" aria-label="Visites i descàrregues">
+  <div class="wrap">
+    <div class="counters" aria-live="polite">
+      <div class="count"><b id="n-visits">…</b><span>visites</span></div>
+      <div class="count"><b id="n-downloads">…</b><span>descàrregues</span></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div>© 2026 Els autors · Grup d'Ecologia Interdisciplinària, UIB · Dipòsit legal PM-00972-2026</div>
-    <div><span id="f-visits">…</span> visites · <span id="f-downloads">…</span> descàrregues · <a href="https://montsecompa.github.io/">montsecompa.github.io</a></div>
+    <div><a href="https://montsecompa.github.io/">montsecompa.github.io</a></div>
   </div>
 </footer>
 
@@ -366,7 +372,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 (function(){
   var API='https://abacus.jasoncameron.dev', NS='montsecompa-conte-microplastics';
   var fmt=function(n){return typeof n==='number'?n.toLocaleString('ca-ES'):'—'};
-  function show(key,v){var ids=key==='visites'?['n-visits','f-visits']:['n-downloads','f-downloads'];
+  function show(key,v){var ids=key==='visites'?['n-visits']:['n-downloads'];
     ids.forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=fmt(v)});}
   function call(action,key){
     return fetch(API+'/'+action+'/'+NS+'/'+key).then(function(r){
