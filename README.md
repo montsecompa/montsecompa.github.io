@@ -26,3 +26,16 @@ It is a static site with no framework, hosted on GitHub Pages.
 | Home-page numbers | `FACTS` |
 
 **Page text (biography, career timeline, education, contact…):** edit it in `build.py` for each language, then run `python3 build.py` and commit everything. Also rerun it after changing `data.js`, `site.js` or `style.css`, so visitors' browsers pick up the new files straight away.
+
+## Children's book page: `conte-microplastics/`
+
+Live at **https://montsecompa.github.io/conte-microplastics/**, a standalone page (in Catalan) for the book *Na Marina, en Toni i el misteri del confeti de la mar*. It does not use `build.py`; edit `conte-microplastics/index.html` directly.
+
+| File | What it holds |
+|---|---|
+| `index.html` | The whole page: text, styles and scripts |
+| `Na-Marina-en-Toni-i-el-misteri-del-confeti-de-la-mar.pdf` | The downloadable book (web-compressed, printer marks trimmed). Replace it with the final version under the same name |
+| `pagines/pagina-01.jpg` … `pagina-28.jpg` | Page images for the in-page reader |
+| `escenes/` | Illustration crops used in the science cards |
+
+**Counters.** Visits and downloads are counted with the free [Abacus](https://abacus.jasoncameron.dev) service (namespace `montsecompa-conte-microplastics`, keys `visites` and `descarregues`). A visit is counted once per browser session; a download is counted on each click of a download link. To check the numbers directly: `https://abacus.jasoncameron.dev/get/montsecompa-conte-microplastics/visites`. Counters expire if nobody visits for 6 months.

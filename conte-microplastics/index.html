@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na Marina, en Toni i el misteri del confeti de la mar | Conte sobre microplàstics</title>
+<meta name="description" content="Un conte infantil sobre microplàstics basat en recerca científica feta a les Illes Balears pel grup d'Ecologia Interdisciplinària de la UIB. Descarrega'l gratuïtament.">
+<meta property="og:title" content="Na Marina, en Toni i el misteri del confeti de la mar">
+<meta property="og:description" content="Un conte infantil sobre microplàstics basat en recerca feta a les Illes Balears. Descàrrega gratuïta.">
+<meta property="og:image" content="https://montsecompa.github.io/conte-microplastics/portada-social.jpg">
+<meta property="og:type" content="book">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#1f6f8b; --sea-d:#164f66; --teal:#3fb6b2; --aqua:#d9f1ee;
+  --sand:#fbf3e4; --sand-d:#f1e2c6; --coral:#e8655a; --sun:#f5b14c; --pink:#f3c1b5;
+  --ink:#1d3440; --muted:#5b6f78; --card:#fff;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:500;line-height:1.15;margin:0 0 .5em;color:var(--sea-d)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+h3{font-size:1.3rem}
+a{color:var(--sea)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:760px}
+
+/* confetti dots */
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;width:10px;height:10px;border-radius:2px;opacity:.45}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,243,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand-d)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.bar .t{font-family:Fredoka;font-weight:500;color:var(--sea-d);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar nav{display:flex;gap:18px;overflow-x:auto}
+.bar nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;white-space:nowrap}
+.bar nav a:hover{color:var(--coral)}
+@media(max-width:760px){.bar nav{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;background:linear-gradient(180deg,#fde7cf 0%,#fbf3e4 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;position:relative}
+.cover{border-radius:var(--r);box-shadow:0 24px 60px -20px rgba(22,79,102,.45);transform:rotate(-1.5deg);border:6px solid #fff}
+.tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:.3em}
+.hero h1 small{display:block;font-size:.55em;color:var(--sea);margin-top:.25em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:Fredoka;font-size:1.1rem;font-weight:500;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--sea);color:#fff;box-shadow:0 10px 24px -10px var(--sea)}
+.btn-alt{background:#fff;color:var(--sea-d);border:2px solid var(--sea)}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cover{width:100%;max-width:min(440px,100%);margin:0 auto}}
+
+/* counters */
+.counters{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.count{background:#fff;border-radius:16px;padding:12px 18px;min-width:150px;box-shadow:0 6px 18px -12px rgba(0,0,0,.3)}
+.count b{display:block;font-family:Fredoka;font-size:1.9rem;font-weight:600;color:var(--coral);line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.88rem;color:var(--muted)}
+
+/* about */
+.about{background:#fff}
+.about .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.about img{border-radius:var(--r)}
+.quote{font-family:Fredoka;font-size:1.35rem;color:var(--sea);border-left:5px solid var(--sun);padding-left:16px;margin:22px 0}
+@media(max-width:860px){.about .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* scenes */
+.science{background:var(--aqua)}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:34px}
+.scene{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -22px rgba(22,79,102,.6)}
+.scene .pic{aspect-ratio:16/10;overflow:hidden}
+.scene .pic img{width:100%;height:100%;object-fit:cover}
+.scene .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scene .sp{font-style:italic;color:var(--muted);font-size:.92rem;margin-top:-6px}
+.scene .kid{font-weight:600}
+.big{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.big b{font-family:Fredoka;font-size:2.2rem;white-space:nowrap;color:var(--coral);font-weight:600;line-height:1}
+.big span{font-size:.95rem;color:var(--ink)}
+.scene details{margin-top:auto;font-size:.92rem;color:var(--muted)}
+.scene summary{cursor:pointer;color:var(--sea);font-weight:700}
+.note{margin-top:34px;background:#fff;border-radius:var(--r);padding:22px 26px;border:2px dashed var(--teal)}
+
+/* actions */
+.actions ol{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;counter-reset:a}
+.actions li{counter-increment:a;background:#fff;border-radius:18px;padding:18px 18px 18px 66px;position:relative;font-weight:600;min-height:72px;display:flex;align-items:center}
+.actions li::before{content:counter(a);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--sun);color:#fff;font-family:Fredoka;font-size:1.2rem;display:grid;place-items:center}
+.actions li:last-child::before{background:var(--coral)}
+.song{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:linear-gradient(135deg,#fde0d6,#fbefd9);border-radius:var(--r);padding:30px}
+.song p{font-family:Fredoka;font-size:1.25rem;color:var(--sea-d);margin:0;line-height:1.5}
+.song img{border-radius:16px}
+@media(max-width:760px){.song{grid-template-columns:minmax(0,1fr)}}
+
+/* reader */
+.reader{background:var(--sea-d);color:#fff}
+.reader h2{color:#fff}
+.reader .lead{color:#cfe6ee}
+.viewer{margin:30px auto 0;max-width:720px;position:relative}
+.viewer .page{background:#fff;border-radius:14px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.viewer .page img{width:100%;height:100%;object-fit:contain}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px}
+.ctrl button{width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--sea-d);font-size:1.4rem;cursor:pointer;font-family:Fredoka}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl span{font-family:Fredoka;min-width:110px;text-align:center}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+.thumbs button{flex:0 0 auto;width:64px;height:64px;padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;opacity:.6}
+.thumbs button.on{border-color:var(--sun);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* sources */
+.refs{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.refs li{background:#fff;border-radius:16px;padding:16px 20px;border-left:5px solid var(--teal)}
+.refs .sc{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sea);margin-bottom:4px}
+
+/* team */
+.team{background:#fff}
+.team .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:26px;margin-top:26px}
+.box{background:var(--sand);border-radius:var(--r);padding:24px}
+.box ul{margin:0;padding-left:1.1em}
+footer{background:var(--ink);color:#c9d6dc;padding:40px 0;font-size:.92rem}
+footer a{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="t" href="#inici">🐚 El misteri del confeti de la mar</a>
+    <nav>
+      <a href="#conte">El conte</a>
+      <a href="#ciencia">La ciència</a>
+      <a href="#accions">Què podem fer</a>
+      <a href="#fulleja">Fulleja'l</a>
+      <a href="#fonts">Fonts</a>
+      <a href="#equip">Qui som</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inici">
+<section class="hero">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Versió preliminar</span>
+      <h1>Na Marina, en Toni<small>i el misteri del confeti de la mar</small></h1>
+      <p class="lead">Un conte il·lustrat per a infants sobre els microplàstics, on cada escena està basada en investigacions científiques fetes a les Illes Balears.</p>
+      <div class="btns">
+        <a class="btn btn-main js-download" href="Na-Marina-en-Toni-i-el-misteri-del-confeti-de-la-mar.pdf" download>⬇ Descarrega el conte (PDF)</a>
+        <a class="btn btn-alt" href="#fulleja">📖 Fulleja'l aquí</a>
+      </div>
+      <p class="small">Descàrrega gratuïta · 28 pàgines · 6 MB · en català</p>
+      <div class="counters" aria-live="polite">
+        <div class="count"><b id="n-visits">…</b><span>visites</span></div>
+        <div class="count"><b id="n-downloads">…</b><span>descàrregues</span></div>
+      </div>
+    </div>
+    <img class="cover" src="pagines/pagina-01.jpg" alt="Portada del conte: na Marina i en Toni caminen per la vorera de la mar al capvespre" width="900" height="900">
+  </div>
+</section>
+
+<section class="about" id="conte">
+  <div class="wrap grid">
+    <div>
+      <h2>El conte</h2>
+      <p>Na Marina i en Toni són veïnats i cada matí d'estiu van a la mar amb el poalet. Un dia troben a l'arena uns puntets de colors que pareixen confeti… però no ho són.</p>
+      <p>Amb na Carme, la germana gran de na Marina, que estudia la mar, emprenen una aventura per descobrir què són aquests puntets i d'on vénen: des de les moixines que viuen ben enfora fins al cranc blau del port, i des de les cales plenes de gent fins a la rentadora de casa.</p>
+      <p class="quote">«Si el plàstic arriba des de ca nostra…, des de ca nostra ho podem aturar.»</p>
+      <p>Al final del llibre hi ha una pàgina amb les dades científiques de cada escena, per comentar-les amb infants més grans o amb persones adultes.</p>
+    </div>
+    <img src="pagines/pagina-05.jpg" alt="Na Marina i en Toni troben puntets de colors a l'arena" loading="lazy" width="900" height="900">
+  </div>
+</section>
+
+<section class="science" id="ciencia">
+  <div class="wrap">
+    <h2>La ciència darrere cada escena</h2>
+    <p class="lead">Els animals del conte no són inventats: són espècies que el nostre grup ha estudiat a Mallorca, Menorca i Eivissa. Això és el que vàrem trobar.</p>
+
+    <div class="scenes">
+      <article class="scene">
+        <div class="pic"><img src="escenes/moixines.jpg" alt="Dues moixines damunt l'arena del fons de la mar" loading="lazy" width="720" height="450"></div>
+        <div class="body">
+          <h3>Les moixines</h3>
+          <div class="sp">Scyliorhinus canicula i Galeus melastomus</div>
+          <p class="kid">Petits taurons que viuen ben enfora, molt endins. I així i tot, quasi totes tenen plàstic dedins.</p>
+          <div class="big"><b>83%</b><span>de les moixines de boca negra duien microplàstics (i el 62% de les moixines)</span></div>
+          <details><summary>Més dades</summary><p>Mitjanes de 4,4 i 8,3 partícules per individu. El 64% eren fibres i el 60%, de color blau. Els exemplars amb més plàstic mostraven més activitat d'enzims antioxidants i de defensa.</p></details>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="pic"><img src="escenes/pedac.jpg" alt="En Toni nedant amb ulleres de busseig" loading="lazy" width="720" height="450"></div>
+        <div class="body">
+          <h3>El pedaç</h3>
+          <div class="sp">Bothus podas</div>
+          <p class="kid">Un peix pla que s'enterra a l'arena i menja el que troba pel fons… on també acaba el plàstic.</p>
+          <div class="big"><b>87,5%</b><span>dels pedaços del nord-oest de Mallorca en duien</span></div>
+          <details><summary>Més dades</summary><p>Mitjana de 3,8 partícules (de 0 a 9). El 69,6% eren fibres i el 67,4%, de tonalitats blaves. Els que en duien més tenien nivells elevats d'enzims de destoxificació i d'inflamació a l'intestí i a la melsa.</p></details>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="pic"><img src="escenes/dentol.jpg" alt="Un déntol neda entre un banc de peixets" loading="lazy" width="720" height="450"></div>
+        <div class="body">
+          <h3>El déntol</h3>
+          <div class="sp">Dentex dentex</div>
+          <p class="kid">Els peixets mengen plastiquets i el déntol es menja els peixets: el que entra als petits acaba als grossos.</p>
+          <div class="big"><b>90,9%</b><span>dels déntols d'Eivissa en duien, fins a 20 partícules</span></div>
+          <details><summary>Més dades</summary><p>Mitjana de 6,6 partícules. El 78,9% eren fibres; els colors dominants, negre (35,4%) i blau (34,7%). Els més carregats tenien augments de catalasa (+50%), SOD (+32%), GST (+38%) i EROD (+76%).</p></details>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="pic"><img src="escenes/cranc.jpg" alt="Un cranc blau al fang, devora la passarel·la" loading="lazy" width="720" height="450"></div>
+        <div class="body">
+          <h3>El cranc blau</h3>
+          <div class="sp">Callinectes sapidus</div>
+          <p class="kid">De cada tres crancs que vàrem mirar, dos en tenien dedins. I quasi tots eren filets blaus.</p>
+          <div class="big"><b>65,8%</b><span>de 120 crancs de sis zones humides de Mallorca, Menorca i Eivissa</span></div>
+          <details><summary>Més dades</summary><p>Mitjana d'1,4 partícules per individu; el 71,9% fibres i el 26,3% fragments; el color més freqüent, el blau (43,2%). La ingestió estava relacionada amb els desguassos i les canonades d'aigües residuals properes.</p></details>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="pic"><img src="escenes/cales.jpg" alt="Una platja plena de gent amb plàstics a l'aigua" loading="lazy" width="720" height="450"></div>
+        <div class="body">
+          <h3>Les dues cales</h3>
+          <div class="sp">Serranus scriba i Lithognathus mormyrus</div>
+          <p class="kid">On hi ha més gent i més fems, els peixos duen més plàstic dedins. Si hi feim qualque cosa, això canvia!</p>
+          <div class="big"><b>4,5 → 1,25</b><span>partícules per variada: zona turística vs. zona tranquil·la</span></div>
+          <details><summary>Més dades</summary><p>Comparació entre Magaluf i una zona sense pressió turística a la costa sud-oest de Mallorca. La vaca serrana passà de 2,4 a 1,75 partícules. L'aigua i el sediment també en tenien molt més a la zona turística, i els peixos hi mostraven més estrès oxidatiu.</p></details>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="pic"><img src="escenes/fibres.jpg" alt="Una canonada aboca aigua a la mar amb peixos al voltant" loading="lazy" width="720" height="450"></div>
+        <div class="body">
+          <h3>D'on vénen els filets</h3>
+          <div class="sp">Fibres sintètiques</div>
+          <p class="kid">Molta roba està feta amb fil de plàstic. Cada rentada deixa anar filets que arriben a la mar.</p>
+          <div class="big"><b>🧺</b><span>Les fibres eren la partícula dominant en totes les espècies estudiades</span></div>
+          <details><summary>Més dades</summary><p>La seva relació amb la proximitat de canonades d'aigües residuals apunta a fonts terrestres: sobretot la rentada de roba sintètica i els abocaments. Per això el conte acaba amb accions a casa, no només amb la neteja de platges.</p></details>
+        </div>
+      </article>
+    </div>
+
+    <div class="note"><strong>Un matís important:</strong> cap d'aquests estudis no demostra que aquests animals morin a causa del plàstic. El que mostren és una resposta d'estrès sostingut: el cos fa més feina per defensar-se. Com diu na Carme al conte, «no es moren per això, però viuen més cansats».</div>
+  </div>
+</section>
+
+<section class="actions" id="accions">
+  <div class="wrap">
+    <h2>Què podem fer?</h2>
+    <p class="lead">La llista que fan na Marina i en Toni a la taula de la cuina:</p>
+    <ol>
+      <li>La bossa de tela.</li>
+      <li>La botella de sempre.</li>
+      <li>Cada fem, al seu lloc.</li>
+      <li>La passejada que neteja: tornar de la platja amb tres coses dins el poalet.</li>
+      <li>La rentadora ben plena: així se'n van molts menys filets.</li>
+      <li>Contar-ho a tothom.</li>
+      <li>No aturar-se!</li>
+    </ol>
+
+    <div class="song">
+      <div>
+        <h3>Cançoneta per acabar</h3>
+        <p>Un plàstic petit<br>no és confeti ni res,<br>si el veus a s'arena<br>l'agafes i el treus!</p>
+        <p class="small" style="margin-top:12px">La cançó sencera, amb gests, és al final del conte.</p>
+      </div>
+      <img src="pagines/pagina-23.jpg" alt="Infants i famílies netejant la platja al capvespre" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="reader" id="fulleja">
+  <div class="wrap">
+    <h2>Fulleja el conte</h2>
+    <p class="lead">Pots llegir-lo aquí mateix o <a class="js-download" style="color:#fff" href="Na-Marina-en-Toni-i-el-misteri-del-confeti-de-la-mar.pdf" download>descarregar-lo en PDF</a> per imprimir-lo o projectar-lo a classe.</p>
+    <div class="viewer">
+      <div class="page"><img id="pg" src="pagines/pagina-01.jpg" alt="Pàgina 1 del conte"></div>
+      <div class="ctrl">
+        <button id="prev" aria-label="Pàgina anterior">‹</button>
+        <span id="pgn">1 / 28</span>
+        <button id="next" aria-label="Pàgina següent">›</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="fonts">
+  <div class="wrap">
+    <h2>Fonts</h2>
+    <p class="lead">Les investigacions publicades en què es basa cada escena del conte.</p>
+    <ol class="refs">
+      <li><span class="sc">Escena del cranc blau</span><br>Compa, M., Perelló, E., Box, A., Colomar, V., Pinya, S. i Sureda, A. (2023). Ingestion of microplastics and microfibers by the invasive blue crab <em>Callinectes sapidus</em> (Rathbun 1896) in the Balearic Islands, Spain. <em>Environmental Science and Pollution Research</em>, 30, 119329–119342. <a href="https://doi.org/10.1007/s11356-023-30333-x" target="_blank" rel="noopener">doi:10.1007/s11356-023-30333-x</a></li>
+      <li><span class="sc">Escena de les moixines</span><br>Torres, S., Compa, M., Box, A., Pinya, S. i Sureda, A. (2024). Presence and potential effects of microplastics in the digestive tract of two small species of shark from the Balearic Islands. <em>Fishes</em>, 9(2), 55. <a href="https://doi.org/10.3390/fishes9020055" target="_blank" rel="noopener">doi:10.3390/fishes9020055</a></li>
+      <li><span class="sc">Escena del déntol</span><br>Cohen-Sánchez, A. et al. (2025). Microplastic Pollution and Its Physiological Effects on the Top Fish Predator <em>Dentex dentex</em> from the Western Mediterranean. <em>Microplastics</em>, 4(2), 28. <a href="https://doi.org/10.3390/microplastics4020028" target="_blank" rel="noopener">doi:10.3390/microplastics4020028</a></li>
+      <li><span class="sc">Escena del pedaç</span><br>Cohen-Sánchez, A. et al. (2025). Physiological Stress Responses Associated with Microplastic Ingestion in the Benthic Flatfish <em>Bothus podas</em>. <em>Toxics</em>, 13(7), 584. <a href="https://doi.org/10.3390/toxics13070584" target="_blank" rel="noopener">doi:10.3390/toxics13070584</a></li>
+      <li><span class="sc">Escena de les dues cales</span><br>Cohen-Sánchez, A. et al. (2025). Presence and Potential Effect of Microplastics Associated with Anthropic Activity in Two Benthic Fishes <em>Serranus scriba</em> and <em>Lithognathus mormyrus</em>. <em>Fishes</em>, 10(7), 323. <a href="https://doi.org/10.3390/fishes10070323" target="_blank" rel="noopener">doi:10.3390/fishes10070323</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="team" id="equip">
+  <div class="wrap">
+    <h2>Qui som</h2>
+    <p class="lead">Som investigadores i investigadors del grup d'<a href="https://www.uib.cat/recerca/estructures/grups/grup/EI/" target="_blank" rel="noopener">Ecologia Interdisciplinària</a> de la Universitat de les Illes Balears (UIB), associat a BIODIBAL, la plataforma sobre la biodiversitat de les Illes Balears.</p>
+    <div class="grid">
+      <div class="box">
+        <h3>Autors</h3>
+        <ul>
+          <li>Montserrat Compa Ferrer</li>
+          <li>Samuel Pinya Fernández</li>
+          <li>Esperança Perelló Alomar</li>
+          <li>Amanda Fay Cohen-Sánchez</li>
+          <li>Maria Magdalena Quetglas Llabrés</li>
+          <li>Silvia Tejada Gavela</li>
+          <li>Antoni Sureda Gomila</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Disseny i il·lustracions</h3>
+        <p>Llorenç Perelló</p>
+        <h3 style="margin-top:20px">Agraïments</h3>
+        <p>A na Maria de Lluc Albertí, del CEIP Pere Cerdà, per les seves aportacions i la seva col·laboració en aquest projecte.</p>
+      </div>
+      <div class="box">
+        <h3>El projecte</h3>
+        <p>Aquest conte neix dels <a href="https://cooperacio.uib.cat/cooperacio-bona/i-premis-agenda-de-transicio-per-a-pdi-i-ptgas-de-la-uib" target="_blank" rel="noopener">Premis Agenda de Transició per a PDI i PTGAS de la UIB</a>, de l'Oficina de Cooperació al Desenvolupament i Solidaritat.</p>
+        <p class="small">Amb el suport de la UIB, l'Oficina de Cooperació al Desenvolupament i Solidaritat, el Govern de les Illes Balears i la Conselleria de Treball, Funció Pública i Diàleg Social.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Els autors · Grup d'Ecologia Interdisciplinària, UIB · Dipòsit legal PM-00972-2026</div>
+    <div><span id="f-visits">…</span> visites · <span id="f-downloads">…</span> descàrregues · <a href="https://montsecompa.github.io/">montsecompa.github.io</a></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Confeti ---------- */
+(function(){
+  var c=document.getElementById('confetti'),cols=['#3a6fb5','#1d2b3a','#e8655a','#3fb6b2','#f5b14c'];
+  for(var i=0;i<26;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';
+    d.style.background=cols[i%cols.length];d.style.transform='rotate('+Math.random()*90+'deg)';
+    var s=5+Math.random()*9;d.style.width=s+'px';d.style.height=(s*(.5+Math.random()))+'px';c.appendChild(d);}
+})();
+
+/* ---------- Comptadors (Abacus, servei gratuït sense registre) ---------- */
+(function(){
+  var API='https://abacus.jasoncameron.dev', NS='montsecompa-conte-microplastics';
+  var fmt=function(n){return typeof n==='number'?n.toLocaleString('ca-ES'):'—'};
+  function show(key,v){var ids=key==='visites'?['n-visits','f-visits']:['n-downloads','f-downloads'];
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=fmt(v)});}
+  function call(action,key){
+    return fetch(API+'/'+action+'/'+NS+'/'+key).then(function(r){
+      if(r.status===404)return {value:0}; if(!r.ok)throw 0; return r.json();
+    }).then(function(j){return j.value}).catch(function(){return null});
+  }
+  // Una visita per sessió del navegador (recarregar la pàgina no suma)
+  var seen=false; try{seen=sessionStorage.getItem('conte-visitat')==='1'}catch(e){}
+  call(seen?'get':'hit','visites').then(function(v){show('visites',v);
+    if(v!==null){try{sessionStorage.setItem('conte-visitat','1')}catch(e){}}});
+  call('get','descarregues').then(function(v){show('descarregues',v)});
+  // Cada clic a «Descarrega» suma una descàrrega
+  document.querySelectorAll('.js-download').forEach(function(a){
+    a.addEventListener('click',function(){
+      fetch(API+'/hit/'+NS+'/descarregues',{keepalive:true}).then(function(r){return r.json()})
+        .then(function(j){show('descarregues',j.value)}).catch(function(){});
+    });
+  });
+})();
+
+/* ---------- Lector de pàgines ---------- */
+(function(){
+  var N=28,cur=1,img=document.getElementById('pg'),lbl=document.getElementById('pgn'),
+      th=document.getElementById('thumbs'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  var src=function(i){return 'pagines/pagina-'+(i<10?'0':'')+i+'.jpg'};
+  for(var i=1;i<=N;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Pàgina '+i);
+    b.innerHTML='<img loading="lazy" src="'+src(i)+'" alt="">';b.onclick=function(){go(i)};th.appendChild(b);})(i);}
+  function go(i){cur=Math.max(1,Math.min(N,i));img.src=src(cur);img.alt='Pàgina '+cur+' del conte';lbl.textContent=cur+' / '+N;
+    prev.disabled=cur===1;next.disabled=cur===N;
+    [].forEach.call(th.children,function(b,k){b.classList.toggle('on',k+1===cur)});
+    var on=th.children[cur-1];th.scrollTo({left:on.offsetLeft-th.clientWidth/2+32,behavior:'smooth'});
+    var p=new Image();if(cur<N)p.src=src(cur+1);}
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  document.addEventListener('keydown',function(e){var r=document.getElementById('fulleja').getBoundingClientRect();
+    if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);}});
+  var x0=null;img.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));x0=null});
+  go(1);
+})();
+</script>
+</body>
+</html>
