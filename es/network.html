@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red de coautoría | Montserrat Compa Ferrer</title>
+<meta name="description" content="Con quién publico: un análisis de red de los coautores de mis artículos.">
+<meta property="og:title" content="Red de coautoría | Montserrat Compa Ferrer">
+<meta property="og:description" content="Con quién publico: un análisis de red de los coautores de mis artículos.">
+<link rel="alternate" hreflang="en" href="https://montsecompa.github.io/network.html">
+<link rel="alternate" hreflang="es" href="https://montsecompa.github.io/es/network.html">
+<link rel="alternate" hreflang="ca" href="https://montsecompa.github.io/ca/network.html">
+<link rel="alternate" hreflang="x-default" href="https://montsecompa.github.io/network.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=05a7d518">
+<script>try{var t=localStorage.getItem("mc-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Montserrat Compa</a>
+    <div class="right">
+      <nav class="main" id="nav"><a href="about.html">Sobre mí</a><a href="research.html">Investigación</a><a href="publications.html">Publicaciones</a><a href="network.html" class="on" aria-current="page">Red</a><a href="funding.html">Financiación</a><a href="career.html">Trayectoria</a><a href="talks.html">Congresos</a><a href="outreach.html">Divulgación</a><a href="contact.html">Contacto</a></nav>
+      <nav class="langs" aria-label="Idioma"><a href="../network.html" hreflang="en" lang="en" title="English">EN</a><a href="../es/network.html" hreflang="es" lang="es" title="Español" aria-current="true" class="on">ES</a><a href="../ca/network.html" hreflang="ca" lang="ca" title="Català">CA</a></nav>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    </div>
+  </div>
+</header>
+<nav class="gauge" aria-hidden="true"><ol><span class="bob"><i class="reading"></i></span><li data-d="0"><a href="index.html"><em class="nm">Superficie</em><span>0 m</span></a></li><li data-d="10"><a href="about.html"><em class="nm">Sobre mí</em><span>10 m</span></a></li><li data-d="40"><a href="research.html"><em class="nm">Investigación</em><span>40 m</span></a></li><li data-d="120"><a href="publications.html"><em class="nm">Publicaciones</em><span>120 m</span></a></li><li data-d="160"><a href="network.html" class="on"><em class="nm">Red</em><span>160 m</span></a></li><li data-d="200"><a href="funding.html"><em class="nm">Financiación</em><span>200 m</span></a></li><li data-d="400"><a href="career.html"><em class="nm">Trayectoria</em><span>400 m</span></a></li><li data-d="600"><a href="talks.html"><em class="nm">Congresos</em><span>600 m</span></a></li><li data-d="700"><a href="outreach.html"><em class="nm">Divulgación</em><span>700 m</span></a></li><li data-d="800"><a href="contact.html"><em class="nm">Fondo marino</em><span>800 m</span></a></li></ol></nav>
+<main id="main">
+<section class="block" id="network">
+  <div class="wrap">
+    <span class="depth">160 m</span>
+    <div class="head"><h2>Red de coautoría</h2><p>Un análisis de red de mis coautores, construido a partir de los artículos de la página de Publicaciones. Cada círculo es un coautor. Dos coautores están unidos cuando han escrito un artículo conmigo, y la línea es más gruesa cuantos más artículos comparten.</p></div>
+    <div class="facts netfacts" id="netstats"></div>
+    <figure class="netfig" id="netfig">
+      <div class="nethead">
+        <h3>Quién publica con quién</h3>
+        <div class="netctl">
+          <label for="netyear" id="netupto"></label>
+          <input type="range" id="netyear" step="1">
+          <output id="netyearout" for="netyear"></output>
+          <button type="button" class="chip" id="netplay"></button>
+        </div>
+      </div>
+      <div class="netcanvas"><svg id="netsvg" role="img" aria-label="Quién publica con quién"></svg><div class="nettip" id="nettip" hidden></div></div>
+      <figcaption>
+        <div class="netlegend" id="netlegend"></div>
+        <p>El color indica la línea de investigación en la que más hemos publicado juntos; el tamaño, el número de artículos conmigo. Pasa el cursor o toca un coautor para ver con quién publica. Toca una zona vacía para quitar la selección. <span id="netshown"></span>.</p>
+      </figcaption>
+    </figure>
+    <div class="cols2">
+      <div>
+        <h3>Coautores más frecuentes</h3><p class="sub">Número de artículos firmados conmigo.</p>
+        <ol class="hbars" id="nettop"></ol>
+      </div>
+      <div>
+        <h3>Nuevos coautores cada año</h3><p class="sub">Coautores según el año de nuestro primer artículo juntos.</p>
+        <div class="vbars" id="netgrowth"></div>
+      </div>
+    </div>
+    <div class="cols2">
+      <div>
+        <h3>Grupos de colaboración</h3><p class="sub">Grupos detectados mediante análisis de comunidades: investigadores que publican sobre todo entre sí. Se omiten los grupos que proceden de un único artículo con muchos autores.</p>
+        <ul class="groups" id="netgroups"></ul>
+      </div>
+      <div>
+        <h3>Cómo se ha hecho</h3>
+        <p class="sub">Se genera automáticamente a partir de los <span data-stat="papers"></span> artículos de esta web y se actualiza cada vez que se añade uno. Aparezco en todos los artículos, así que mis propios vínculos no se dibujan: la figura muestra cómo se conectan mis coautores entre sí. Los nombres se han unificado por apellido e iniciales. Los grupos proceden del método de comunidades de Louvain (modularidad <span data-stat="modularity"></span>); la densidad de la red es <span data-stat="density"></span>. La disposición es un modelo de fuerzas (muelles), así que las distancias son aproximadas.</p>
+        <details class="talks nettab"><summary>Todos los coautores en una tabla</summary><div class="tablewrap"><table class="fund" id="nettable"></table></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="next"><div class="wrap"><a href="funding.html">Siguiente: Proyectos y financiación</a></div></section>
+</main>
+<footer class="slim">
+  <div class="wrap">
+    <span>© <span id="yr"></span> Montserrat Compa Ferrer, Universitat de les Illes Balears</span>
+    <span class="fl"><a href="mailto:montserrat.compa@uib.es">Correo</a><a href="https://orcid.org/0000-0002-0661-8712">ORCID</a><button class="theme-btn" id="themebtn">Cambiar tema</button></span>
+  </div>
+</footer>
+<script src="../data.js?v=c16ddbdc"></script>
+<script>const NETTXT={"coauthors": "coautores", "repeat": "colaboradores recurrentes (2 o más artículos)", "team": "autores por artículo, de media", "groups": "grupos de colaboración"};const NETGROUPS={"Deudero, S.": {"en": "Oceanographic Centre of the Balearic Islands (IEO-CSIC): marine litter and microplastics", "es": "Centro Oceanográfico de Baleares (IEO-CSIC): basura marina y microplásticos", "ca": "Centre Oceanogràfic de Balears (IEO-CSIC): fems marins i microplàstics"}, "Sureda, A.": {"en": "University of the Balearic Islands: biomarkers, invasive species and coastal stressors", "es": "Universitat de les Illes Balears: biomarcadores, especies invasoras y presiones costeras", "ca": "Universitat de les Illes Balears: biomarcadors, espècies invasores i pressions costaneres"}, "Fossi, M.C.": {"en": "Plastic Busters MPAs partners: bioindicators across the Mediterranean", "es": "Socios de Plastic Busters MPAs: bioindicadores en todo el Mediterráneo", "ca": "Socis de Plastic Busters MPAs: bioindicadors a tota la Mediterrània"}, "Colom, A.": {"en": "Public health: built environment and physical activity", "es": "Salud pública: entorno urbano y actividad física", "ca": "Salut pública: entorn urbà i activitat física"}, "Hardesty, B.D.": {"en": "CSIRO and international colleagues: plastic risk assessment", "es": "CSIRO y colegas internacionales: evaluación del riesgo del plástico", "ca": "CSIRO i col·legues internacionals: avaluació del risc del plàstic"}, "Aguilo-Arce, J.": {"en": "University of Bari Aldo Moro: sponges and microplastics", "es": "Università di Bari Aldo Moro: esponjas y microplásticos", "ca": "Università di Bari Aldo Moro: esponges i microplàstics"}};</script>
+<script src="../network.js?v=f17f0982"></script>
+<script src="../site.js?v=0e033f3d"></script>
+<script src="../netpage.js?v=4b7e42ee"></script>
+</body>
+</html>

@@ -7,9 +7,11 @@ It is a static site with no framework, hosted on GitHub Pages.
 | File | What it holds |
 |---|---|
 | `data.js` | All lists: publications, projects, grants, students, talks, research themes and the headline numbers. Text written as `{en:…, es:…, ca:…}` is shown in the page's language. |
-| `build.py` | All page text in the three languages (About, Career, Outreach…). Running it writes the 27 HTML pages. |
+| `build.py` | All page text in the three languages (About, Career, Outreach…). Running it writes the 30 HTML pages and the network data. |
 | `site.js` | Draws the lists and holds the short interface labels in each language. |
 | `style.css` | Styling. |
+| `network.py` | Builds the co-author network (`network.js`) from the publications in `data.js`. `build.py` runs it, so the Network page updates whenever a paper is added. Needs `pip install networkx`. |
+| `netpage.js` | Draws the Network page. |
 | `assets/sea.svg` | The home-page illustration (labels are filled in per language). |
 
 ## Update it

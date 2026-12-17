@@ -4,7 +4,8 @@
 Edit the text below, then run:  python3 build.py
 Lists (publications, projects, talks...) live in data.js and need no rebuild.
 """
-import os, html
+import os, html, json
+from network import write_network_js
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = ["en", "es", "ca"]
@@ -15,17 +16,18 @@ ORCID = "https://orcid.org/0000-0002-0661-8712"
 SCOPUS = "https://www.scopus.com/authid/detail.uri?authorId=57197743866"
 
 # file, depth label
-PAGES = [("index", "0 m"), ("about", "10 m"), ("research", "40 m"), ("publications", "120 m"),
+PAGES = [("index", "0 m"), ("about", "10 m"), ("research", "40 m"), ("publications", "120 m"), ("network", "160 m"),
          ("funding", "200 m"), ("career", "400 m"), ("talks", "600 m"), ("outreach", "700 m"), ("contact", "800 m")]
 
 T = {
 "en": {
- "nav": {"index":"Home","about":"About","research":"Research","publications":"Publications","funding":"Funding","career":"Career","talks":"Talks","outreach":"Outreach","contact":"Contact"},
+ "nav": {"index":"Home","about":"About","research":"Research","publications":"Publications","network":"Network","funding":"Funding","career":"Career","talks":"Talks","outreach":"Outreach","contact":"Contact"},
  "gauge": {"index":"Surface","contact":"Seafloor"},
- "title": {"about":"About","research":"Research","publications":"Publications","funding":"Projects and funding","career":"Career","talks":"Conferences and talks","outreach":"Service and outreach","contact":"Contact"},
+ "title": {"about":"About","research":"Research","publications":"Publications","network":"Co-author network","funding":"Projects and funding","career":"Career","talks":"Conferences and talks","outreach":"Service and outreach","contact":"Contact"},
  "blurb": {"about":"Background, education and research interests.",
            "research":"Four lines of work on plastic pollution and human pressures in the Mediterranean.",
            "publications":"All peer-reviewed articles, book chapters and technical reports, searchable and filterable by theme.",
+           "network":"Who I publish with: a network analysis of the co-authors of my articles.",
            "funding":"Research projects, budgets, fellowships, stays abroad and time at sea.",
            "career":"Positions held, teaching, and the students I have co-supervised.",
            "talks":"Oral and poster presentations at international and national meetings since 2016.",
@@ -120,12 +122,13 @@ T = {
  "profiles":"Researcher profiles",
 },
 "es": {
- "nav": {"index":"Inicio","about":"Sobre mí","research":"Investigación","publications":"Publicaciones","funding":"Financiación","career":"Trayectoria","talks":"Congresos","outreach":"Divulgación","contact":"Contacto"},
+ "nav": {"index":"Inicio","about":"Sobre mí","research":"Investigación","publications":"Publicaciones","network":"Red","funding":"Financiación","career":"Trayectoria","talks":"Congresos","outreach":"Divulgación","contact":"Contacto"},
  "gauge": {"index":"Superficie","contact":"Fondo marino"},
- "title": {"about":"Sobre mí","research":"Investigación","publications":"Publicaciones","funding":"Proyectos y financiación","career":"Trayectoria","talks":"Congresos y ponencias","outreach":"Servicio y divulgación","contact":"Contacto"},
+ "title": {"about":"Sobre mí","research":"Investigación","publications":"Publicaciones","network":"Red de coautoría","funding":"Proyectos y financiación","career":"Trayectoria","talks":"Congresos y ponencias","outreach":"Servicio y divulgación","contact":"Contacto"},
  "blurb": {"about":"Formación, trayectoria e intereses de investigación.",
            "research":"Cuatro líneas de trabajo sobre la contaminación por plásticos y las presiones humanas en el Mediterráneo.",
            "publications":"Todos los artículos revisados por pares, capítulos de libro e informes técnicos, con búsqueda y filtro por tema.",
+           "network":"Con quién publico: un análisis de red de los coautores de mis artículos.",
            "funding":"Proyectos de investigación, presupuestos, becas, estancias en el extranjero y campañas en el mar.",
            "career":"Puestos ocupados, docencia y los estudiantes que he codirigido.",
            "talks":"Comunicaciones orales y pósteres en congresos internacionales y nacionales desde 2016.",
@@ -208,13 +211,14 @@ T = {
  "profiles":"Perfiles de investigadora",
 },
 "ca": {
- "nav": {"index":"Inici","about":"Sobre mi","research":"Recerca","publications":"Publicacions","funding":"Finançament","career":"Trajectòria","talks":"Congressos","outreach":"Divulgació","contact":"Contacte"},
+ "nav": {"index":"Inici","about":"Sobre mi","research":"Recerca","publications":"Publicacions","network":"Xarxa","funding":"Finançament","career":"Trajectòria","talks":"Congressos","outreach":"Divulgació","contact":"Contacte"},
  "gauge": {"index":"Superfície","contact":"Fons marí"},
- "title": {"about":"Sobre mi","research":"Recerca","publications":"Publicacions","funding":"Projectes i finançament","career":"Trajectòria","talks":"Congressos i ponències","outreach":"Servei i divulgació","contact":"Contacte"},
+ "title": {"about":"Sobre mi","research":"Recerca","publications":"Publicacions","network":"Xarxa de coautoria","funding":"Projectes i finançament","career":"Trajectòria","talks":"Congressos i ponències","outreach":"Servei i divulgació","contact":"Contacte"},
  "blurb": {"about":"Formació, trajectòria i interessos de recerca.",
            "research":"Quatre línies de feina sobre la contaminació per plàstics i les pressions humanes a la Mediterrània.",
            "publications":"Tots els articles revisats per parells, capítols de llibre i informes tècnics, amb cerca i filtre per tema.",
            "funding":"Projectes de recerca, pressuposts, beques, estades a l'estranger i campanyes a la mar.",
+           "network":"Amb qui public: una anàlisi de xarxa dels coautors dels meus articles.",
            "career":"Llocs ocupats, docència i els estudiants que he codirigit.",
            "talks":"Comunicacions orals i pòsters en congressos internacionals i nacionals des del 2016.",
            "outreach":"Revisió per parells, activitats organitzades i comunicació científica.",
@@ -296,6 +300,18 @@ T = {
  "profiles":"Perfils d'investigadora",
 },
 }
+NET_TXT = {'en': {'intro': 'A network analysis of my co-authors, built from the articles on the Publications page. Each circle is a co-author. Two co-authors are linked when they wrote a paper together with me, and the line is thicker the more papers they share.', 'coauthors': 'co-authors', 'repeat': 'repeat collaborators (2 or more papers)', 'team': 'authors per paper, on average', 'groups': 'collaboration groups', 'fig_h': 'Who publishes with whom', 'hint': 'Hover over or tap a co-author to see who they publish with. Tap an empty area to clear.', 'legend': 'Colour shows the research theme we have published on most together; size shows the number of papers with me.', 'top_h': 'Most frequent co-authors', 'top_p': 'Number of articles co-authored with me.', 'growth_h': 'New co-authors each year', 'growth_p': 'Co-authors by the year of our first article together.', 'groups_h': 'Collaboration groups', 'groups_p': 'Groups found by community detection: researchers who mostly publish with one another. Groups that come from a single multi-author paper are left out.', 'table': 'All co-authors as a table', 'method_h': 'How this was made', 'method': 'Built automatically from the <span data-stat="papers"></span> articles listed on this site, and rebuilt whenever a paper is added. I appear on every paper, so my own links are not drawn: the picture shows how my co-authors connect to each other. Name spellings were matched by surname and initials. Groups come from the Louvain community method (modularity <span data-stat="modularity"></span>); network density is <span data-stat="density"></span>. The layout is a force-directed (spring) layout, so distances are approximate.'}, 'es': {'intro': 'Un análisis de red de mis coautores, construido a partir de los artículos de la página de Publicaciones. Cada círculo es un coautor. Dos coautores están unidos cuando han escrito un artículo conmigo, y la línea es más gruesa cuantos más artículos comparten.', 'coauthors': 'coautores', 'repeat': 'colaboradores recurrentes (2 o más artículos)', 'team': 'autores por artículo, de media', 'groups': 'grupos de colaboración', 'fig_h': 'Quién publica con quién', 'hint': 'Pasa el cursor o toca un coautor para ver con quién publica. Toca una zona vacía para quitar la selección.', 'legend': 'El color indica la línea de investigación en la que más hemos publicado juntos; el tamaño, el número de artículos conmigo.', 'top_h': 'Coautores más frecuentes', 'top_p': 'Número de artículos firmados conmigo.', 'growth_h': 'Nuevos coautores cada año', 'growth_p': 'Coautores según el año de nuestro primer artículo juntos.', 'groups_h': 'Grupos de colaboración', 'groups_p': 'Grupos detectados mediante análisis de comunidades: investigadores que publican sobre todo entre sí. Se omiten los grupos que proceden de un único artículo con muchos autores.', 'table': 'Todos los coautores en una tabla', 'method_h': 'Cómo se ha hecho', 'method': 'Se genera automáticamente a partir de los <span data-stat="papers"></span> artículos de esta web y se actualiza cada vez que se añade uno. Aparezco en todos los artículos, así que mis propios vínculos no se dibujan: la figura muestra cómo se conectan mis coautores entre sí. Los nombres se han unificado por apellido e iniciales. Los grupos proceden del método de comunidades de Louvain (modularidad <span data-stat="modularity"></span>); la densidad de la red es <span data-stat="density"></span>. La disposición es un modelo de fuerzas (muelles), así que las distancias son aproximadas.'}, 'ca': {'intro': 'Una anàlisi de xarxa dels meus coautors, construïda a partir dels articles de la pàgina de Publicacions. Cada cercle és un coautor. Dos coautors estan units quan han escrit un article amb mi, i la línia és més gruixuda com més articles comparteixen.', 'coauthors': 'coautors', 'repeat': 'col·laboradors recurrents (2 o més articles)', 'team': 'autors per article, de mitjana', 'groups': 'grups de col·laboració', 'fig_h': 'Qui publica amb qui', 'hint': 'Passa el cursor o toca un coautor per veure amb qui publica. Toca una zona buida per treure la selecció.', 'legend': "El color indica la línia de recerca en què més hem publicat junts; la mida, el nombre d'articles amb mi.", 'top_h': 'Coautors més freqüents', 'top_p': "Nombre d'articles signats amb mi.", 'growth_h': 'Nous coautors cada any', 'growth_p': "Coautors segons l'any del nostre primer article junts.", 'groups_h': 'Grups de col·laboració', 'groups_p': "Grups detectats amb una anàlisi de comunitats: investigadors que publiquen sobretot entre ells. S'ometen els grups que provenen d'un únic article amb molts autors.", 'table': 'Tots els coautors en una taula', 'method_h': "Com s'ha fet", 'method': 'Es genera automàticament a partir dels <span data-stat="papers"></span> articles d\'aquest web i s\'actualitza cada vegada que se n\'hi afegeix un. Aparec a tots els articles, així que els meus propis vincles no es dibuixen: la figura mostra com es connecten els meus coautors entre ells. Els noms s\'han unificat per llinatge i inicials. Els grups provenen del mètode de comunitats de Louvain (modularitat <span data-stat="modularity"></span>); la densitat de la xarxa és <span data-stat="density"></span>. La disposició és un model de forces (molles), així que les distàncies són aproximades.'}}
+
+# Group descriptions, keyed by the group's most frequent co-author
+NET_GROUPS = {
+ "Deudero, S.": {"en":"Oceanographic Centre of the Balearic Islands (IEO-CSIC): marine litter and microplastics","es":"Centro Oceanográfico de Baleares (IEO-CSIC): basura marina y microplásticos","ca":"Centre Oceanogràfic de Balears (IEO-CSIC): fems marins i microplàstics"},
+ "Sureda, A.": {"en":"University of the Balearic Islands: biomarkers, invasive species and coastal stressors","es":"Universitat de les Illes Balears: biomarcadores, especies invasoras y presiones costeras","ca":"Universitat de les Illes Balears: biomarcadors, espècies invasores i pressions costaneres"},
+ "Fossi, M.C.": {"en":"Plastic Busters MPAs partners: bioindicators across the Mediterranean","es":"Socios de Plastic Busters MPAs: bioindicadores en todo el Mediterráneo","ca":"Socis de Plastic Busters MPAs: bioindicadors a tota la Mediterrània"},
+ "Colom, A.": {"en":"Public health: built environment and physical activity","es":"Salud pública: entorno urbano y actividad física","ca":"Salut pública: entorn urbà i activitat física"},
+ "Hardesty, B.D.": {"en":"CSIRO and international colleagues: plastic risk assessment","es":"CSIRO y colegas internacionales: evaluación del riesgo del plástico","ca":"CSIRO i col·legues internacionals: avaluació del risc del plàstic"},
+ "Aguilo-Arce, J.": {"en":"University of Bari Aldo Moro: sponges and microplastics","es":"Università di Bari Aldo Moro: esponjas y microplásticos","ca":"Università di Bari Aldo Moro: esponges i microplàstics"},
+}
+
 # Chapter and report titles stay in their original language
 for l in ("es", "ca"):
     T[l]["chapters_list"] = T["en"]["chapters_list"]
@@ -402,6 +418,51 @@ def content(key, l):
     </div>
   </div>
 </section>'''
+    if key == "network":
+        n = NET_TXT[l]
+        return f'''<section class="block" id="network">
+  <div class="wrap">
+    {head_block(key,l,t["title"][key])}<p>{n["intro"]}</p></div>
+    <div class="facts netfacts" id="netstats"></div>
+    <figure class="netfig" id="netfig">
+      <div class="nethead">
+        <h3>{n["fig_h"]}</h3>
+        <div class="netctl">
+          <label for="netyear" id="netupto"></label>
+          <input type="range" id="netyear" step="1">
+          <output id="netyearout" for="netyear"></output>
+          <button type="button" class="chip" id="netplay"></button>
+        </div>
+      </div>
+      <div class="netcanvas"><svg id="netsvg" role="img" aria-label="{html.escape(n["fig_h"])}"></svg><div class="nettip" id="nettip" hidden></div></div>
+      <figcaption>
+        <div class="netlegend" id="netlegend"></div>
+        <p>{n["legend"]} {n["hint"]} <span id="netshown"></span>.</p>
+      </figcaption>
+    </figure>
+    <div class="cols2">
+      <div>
+        <h3>{n["top_h"]}</h3><p class="sub">{n["top_p"]}</p>
+        <ol class="hbars" id="nettop"></ol>
+      </div>
+      <div>
+        <h3>{n["growth_h"]}</h3><p class="sub">{n["growth_p"]}</p>
+        <div class="vbars" id="netgrowth"></div>
+      </div>
+    </div>
+    <div class="cols2">
+      <div>
+        <h3>{n["groups_h"]}</h3><p class="sub">{n["groups_p"]}</p>
+        <ul class="groups" id="netgroups"></ul>
+      </div>
+      <div>
+        <h3>{n["method_h"]}</h3>
+        <p class="sub">{n["method"]}</p>
+        <details class="talks nettab"><summary>{n["table"]}</summary><div class="tablewrap"><table class="fund" id="nettable"></table></div></details>
+      </div>
+    </div>
+  </div>
+</section>'''
     if key == "funding":
         th = t["th"]
         return f'''<section class="block" id="funding">
@@ -498,8 +559,13 @@ def page(key, l):
     if key != "index":
         nxt = (f'<section class="next"><div class="wrap"><a href="{PAGES[idx+1][0]}.html">{t["next"]}: {t["title"][PAGES[idx+1][0]]}</a></div></section>'
                if idx + 1 < len(PAGES) else f'<section class="next"><div class="wrap"><a href="index.html">{t["back"]}</a></div></section>')
-    needs_data = key in ("index", "research", "publications", "funding", "career", "talks")
+    needs_data = key in ("index", "research", "publications", "network", "funding", "career", "talks")
     data = f'<script src="{up}data.js?v={ver('data.js')}"></script>\n' if needs_data else '<script>const THEMES={},OTHER={},PUBS=[],FACTS=[];</script>\n'
+    extra = f'<script src="{up}netpage.js?v={ver("netpage.js")}"></script>' if key == "network" else ""
+    if key == "network":
+        txt = {k: v for k, v in NET_TXT[l].items() if k in ("coauthors", "repeat", "team", "groups")}
+        data += ('<script>const NETTXT=' + json.dumps(txt, ensure_ascii=False) + ';const NETGROUPS=' + json.dumps(NET_GROUPS, ensure_ascii=False) + ';</script>\n'
+                 f'<script src="{up}network.js?v={ver('network.js')}"></script>\n')
     # On the English home page, send returning visitors to the language they chose before
     redirect = ""
     if key == "index" and l == "en":
@@ -543,12 +609,14 @@ def page(key, l):
   </div>
 </footer>
 {data}<script src="{up}site.js?v={ver('site.js')}"></script>
+{extra}
 </body>
 </html>
 '''
 
 
 if __name__ == "__main__":
+    write_network_js(HERE)
     for l in LANGS:
         out = os.path.join(HERE, PREFIX[l])
         os.makedirs(out, exist_ok=True)

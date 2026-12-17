@@ -1,33 +1,34 @@
-// Site data. Text with {en, es, ca} is shown in the page's language.
+// Site data. Theme colours are set in style.css (--c-litter etc.) so they change with dark mode.
+// Text with {en, es, ca} is shown in the page's language.
 // Publication and talk titles stay in the language they were published in.
 
 const THEMES = {
-  litter:  {color:"#3D7EA6",
+  litter:  {color:"var(--c-litter)",
     name:{en:"Marine litter in MPAs and coastal seas", es:"Basura marina en AMP y mares costeros", ca:"Fems marins en AMP i mars costaneres"},
     short:{en:"Marine litter", es:"Basura marina", ca:"Fems marins"},
     text:{en:"Where litter accumulates and why. Surface trawls, beach and seafloor surveys in Cabrera National Park and around the Balearic Islands, aquaculture zones, and an 11-year dataset from sea-cleaning boats.",
           es:"Dónde se acumula la basura y por qué. Arrastres de superficie, muestreos de playas y fondos en el Parque Nacional de Cabrera y alrededor de las Baleares, zonas de acuicultura y una serie de 11 años de las embarcaciones de limpieza del litoral.",
           ca:"On s'acumulen els fems i per què. Arrossegaments de superfície, mostrejos de platges i fons al Parc Nacional de Cabrera i a l'entorn de les Balears, zones d'aqüicultura i una sèrie d'11 anys de les embarcacions de neteja del litoral."}},
-  ingest:  {color:"#2C5C4D",
+  ingest:  {color:"var(--c-ingest)",
     name:{en:"Microplastic ingestion and its effects", es:"Ingestión de microplásticos y sus efectos", ca:"Ingestió de microplàstics i els seus efectes"},
     short:{en:"Microplastic ingestion", es:"Ingestión de microplásticos", ca:"Ingestió de microplàstics"},
     text:{en:"Which species eat plastic and what it does to them. Field studies on sardine, anchovy, sharks and benthic fish, and feeding experiments on gilthead sea bream and mussels measuring oxidative stress, inflammation and pollutant transfer.",
           es:"Qué especies ingieren plástico y qué efecto tiene en ellas. Estudios de campo en sardina, boquerón, tiburones y peces bentónicos, y experimentos de alimentación con dorada y mejillón que miden estrés oxidativo, inflamación y transferencia de contaminantes.",
           ca:"Quines espècies ingereixen plàstic i quin efecte els fa. Estudis de camp en sardina, anxova, taurons i peixos bentònics, i experiments d'alimentació amb orada i musclo que mesuren l'estrès oxidatiu, la inflamació i la transferència de contaminants."}},
-  risk:    {color:"#7A5BA6",
+  risk:    {color:"var(--c-risk)",
     name:{en:"Risk assessment and modelling", es:"Evaluación de riesgos y modelización", ca:"Avaluació de riscos i modelització"},
     short:{en:"Risk assessment", es:"Evaluación de riesgos", ca:"Avaluació de riscos"},
     text:{en:"Mapping exposure and threat. Basin-wide risk assessments of plastic for Mediterranean biodiversity, 3D litter hotspots, remote sensing of marine litter, and meta-analyses of biomarkers and copepods.",
           es:"Cartografiar la exposición y la amenaza. Evaluaciones de riesgo del plástico para la biodiversidad de todo el Mediterráneo, puntos calientes de basura en 3D, teledetección de basura marina y metaanálisis de biomarcadores y copépodos.",
           ca:"Cartografiar l'exposició i l'amenaça. Avaluacions de risc del plàstic per a la biodiversitat de tot el Mediterrani, punts calents de fems en 3D, teledetecció de fems marins i metaanàlisis de biomarcadors i copèpodes."}},
-  invasive:{color:"#C2862B",
+  invasive:{color:"var(--c-invasive)",
     name:{en:"Invasive species and cumulative pressures", es:"Especies invasoras y presiones acumuladas", ca:"Espècies invasores i pressions acumulades"},
     short:{en:"Invasive species", es:"Especies invasoras", ca:"Espècies invasores"},
     text:{en:"Newer work on how multiple stressors combine. The invasive blue crab and recreational fishing as a control tool, heavy metals, invasive algae, marine heatwaves, and sponges as sentinels.",
           es:"Trabajo más reciente sobre cómo se combinan varios factores de estrés. El cangrejo azul invasor y la pesca recreativa como herramienta de control, metales pesados, algas invasoras, olas de calor marinas y esponjas como centinelas.",
           ca:"Feina més recent sobre com es combinen diversos factors d'estrès. El cranc blau invasor i la pesca recreativa com a eina de control, metalls pesants, algues invasores, onades de calor marines i esponges com a sentinelles."}}
 };
-const OTHER = {color:"#8A9AA0", name:{en:"Other collaborations", es:"Otras colaboraciones", ca:"Altres col·laboracions"}, short:{en:"Other", es:"Otros", ca:"Altres"}};
+const OTHER = {color:"var(--c-other)", name:{en:"Other collaborations", es:"Otras colaboraciones", ca:"Altres col·laboracions"}, short:{en:"Other", es:"Otros", ca:"Altres"}};
 
 // [years, project name, funder and leader, led by me?, budget]
 const FUND = [
