@@ -40,6 +40,7 @@ T = {
  "lede":"I study how plastic pollution and other human pressures move through the Mediterranean, from floating litter at the sea surface down to the seafloor, and into the fish, sponges and crabs that live there.",
  "cta1":"Read the publications", "cta2":"Email me",
  "aff":"Assistant Professor, University of the Balearic Islands, Palma",
+ "zones":[("Surface","Floating litter and microplastics"),("Water column","Microplastic ingestion by fish"),("Seafloor","Litter, sponges and the invasive blue crab")],
  "fig_title":"Cross-section of the sea showing where the research takes place: surface waters, water column, seafloor and the animals in between",
  "fig":["Floating litter and microplastics","Ingestion by fish","Water column","Seafloor: litter, sponges, invasive blue crab"],
  "figcap":"Where my work happens: litter is surveyed at the surface, in the water column and on the seafloor, and traced into marine fauna.",
@@ -141,6 +142,7 @@ T = {
  "lede":"Estudio cómo la contaminación por plásticos y otras presiones humanas se mueven por el Mediterráneo, desde la basura que flota en superficie hasta el fondo marino, y cómo llegan a los peces, esponjas y cangrejos que viven allí.",
  "cta1":"Ver las publicaciones", "cta2":"Escríbeme",
  "aff":"Profesora ayudante doctora, Universitat de les Illes Balears, Palma",
+ "zones":[("Superficie","Basura flotante y microplásticos"),("Columna de agua","Ingestión de microplásticos por peces"),("Fondo marino","Basura, esponjas y el cangrejo azul invasor")],
  "fig_title":"Sección del mar que muestra dónde se desarrolla la investigación: aguas superficiales, columna de agua, fondo marino y los animales que viven en ellos",
  "fig":["Basura flotante y microplásticos","Ingestión por peces","Columna de agua","Fondo: basura, esponjas, cangrejo azul invasor"],
  "figcap":"Dónde se desarrolla mi trabajo: la basura se estudia en superficie, en la columna de agua y en el fondo, y se sigue hasta la fauna marina.",
@@ -230,6 +232,7 @@ T = {
  "lede":"Estudio com la contaminació per plàstics i altres pressions humanes es mouen per la Mediterrània, des dels fems que suren a la superfície fins al fons marí, i com arriben als peixos, les esponges i els crancs que hi viuen.",
  "cta1":"Consulta les publicacions", "cta2":"Escriu-me",
  "aff":"Professora ajudant doctora, Universitat de les Illes Balears, Palma",
+ "zones":[("Superfície","Fems flotants i microplàstics"),("Columna d'aigua","Ingestió de microplàstics per peixos"),("Fons marí","Fems, esponges i el cranc blau invasor")],
  "fig_title":"Secció de la mar que mostra on es desenvolupa la recerca: aigües superficials, columna d'aigua, fons marí i els animals que hi viuen",
  "fig":["Fems flotants i microplàstics","Ingestió per peixos","Columna d'aigua","Fons: fems, esponges, cranc blau invasor"],
  "figcap":"On es desenvolupa la meva feina: els fems s'estudien a la superfície, a la columna d'aigua i al fons, i se'n segueix el rastre fins a la fauna marina.",
@@ -323,7 +326,6 @@ def ver(name):
     with open(os.path.join(HERE, name), "rb") as f:
         return hashlib.sha1(f.read()).hexdigest()[:8]
 
-SVG = open(os.path.join(HERE, "assets", "sea.svg"), encoding="utf-8").read()
 
 
 def li_list(items):
@@ -337,16 +339,17 @@ def head_block(key, l, t):
 def content(key, l):
     t = T[l]
     if key == "index":
-        svg = SVG.format(title=html.escape(t["fig_title"]), *[html.escape(x) for x in t["fig"]])
         tiles = "".join(f'<a href="{k}.html"><b>{t["title"][k]}</b><span>{t["blurb"][k]}</span></a>' for k, _ in PAGES[1:])
-        return f'''<section class="hero">
+        zones = "".join(f'<li><b>{a}</b><span>{d}</span></li>' for a, d in t["zones"])
+        return f'''<section class="abyss">
+  <canvas id="abyss" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div>
+    <div class="abyss-text">
       <h1>Montserrat Compa Ferrer<em>{t["role"]}</em></h1>
       <p class="lede">{t["lede"]}</p>
       <div class="actions">
-        <a class="btn solid" href="publications.html">{t["cta1"]}</a>
-        <a class="btn" href="mailto:{EMAIL}">{t["cta2"]}</a>
+        <a class="btn glow" href="publications.html">{t["cta1"]}</a>
+        <a class="btn ghost" href="mailto:{EMAIL}">{t["cta2"]}</a>
       </div>
       <div class="ids">
         <span>{t["aff"]}</span>
@@ -354,13 +357,13 @@ def content(key, l):
         <a href="{SCOPUS}" rel="noopener">Scopus</a>
       </div>
     </div>
-    <figure class="profile" style="margin:0">
-      {svg}
+    <figure class="zones">
       <figcaption>{t["figcap"]}</figcaption>
+      <ol>{zones}</ol>
     </figure>
-    <div class="facts" id="facts"></div>
   </div>
 </section>
+<section class="hero-facts"><div class="wrap"><div class="facts" id="facts"></div></div></section>
 <section class="block"><div class="wrap"><div class="head"><h2>{t["explore"]}</h2></div><div class="explore">{tiles}</div></div></section>'''
     if key == "about":
         edu = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in t["edu_list"])
@@ -562,6 +565,8 @@ def page(key, l):
     needs_data = key in ("index", "research", "publications", "network", "funding", "career", "talks")
     data = f'<script src="{up}data.js?v={ver('data.js')}"></script>\n' if needs_data else '<script>const THEMES={},OTHER={},PUBS=[],FACTS=[];</script>\n'
     extra = f'<script src="{up}netpage.js?v={ver("netpage.js")}"></script>' if key == "network" else ""
+    if key == "index":
+        extra = f'<script src="{up}hero.js?v={ver("hero.js")}"></script>'
     if key == "network":
         txt = {k: v for k, v in NET_TXT[l].items() if k in ("coauthors", "repeat", "team", "groups")}
         data += ('<script>const NETTXT=' + json.dumps(txt, ensure_ascii=False) + ';const NETGROUPS=' + json.dumps(NET_GROUPS, ensure_ascii=False) + ';</script>\n'
