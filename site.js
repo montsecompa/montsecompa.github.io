@@ -123,6 +123,6 @@ document.querySelectorAll(".langs a").forEach(a=>a.addEventListener("click",()=>
 // theme toggle
 $("#yr").textContent=new Date().getFullYear();
 $("#themebtn").addEventListener("click",()=>{
-  const r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  const r=document.documentElement, dark=r.dataset.theme==="dark";
   r.dataset.theme=dark?"light":"dark"; try{localStorage.setItem("mc-theme",r.dataset.theme)}catch(e){}
 });

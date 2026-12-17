@@ -341,15 +341,15 @@ def content(key, l):
     if key == "index":
         tiles = "".join(f'<a href="{k}.html"><b>{t["title"][k]}</b><span>{t["blurb"][k]}</span></a>' for k, _ in PAGES[1:])
         zones = "".join(f'<li><b>{a}</b><span>{d}</span></li>' for a, d in t["zones"])
-        return f'''<section class="abyss">
-  <canvas id="abyss" aria-hidden="true"></canvas>
+        return f'''<section class="reef">
+  <canvas id="reef" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="abyss-text">
+    <div class="reef-text">
       <h1>Montserrat Compa Ferrer<em>{t["role"]}</em></h1>
       <p class="lede">{t["lede"]}</p>
       <div class="actions">
-        <a class="btn glow" href="publications.html">{t["cta1"]}</a>
-        <a class="btn ghost" href="mailto:{EMAIL}">{t["cta2"]}</a>
+        <a class="btn solid" href="publications.html">{t["cta1"]}</a>
+        <a class="btn" href="mailto:{EMAIL}">{t["cta2"]}</a>
       </div>
       <div class="ids">
         <span>{t["aff"]}</span>
@@ -357,12 +357,9 @@ def content(key, l):
         <a href="{SCOPUS}" rel="noopener">Scopus</a>
       </div>
     </div>
-    <figure class="zones">
-      <figcaption>{t["figcap"]}</figcaption>
-      <ol>{zones}</ol>
-    </figure>
   </div>
 </section>
+<section class="zones-strip"><div class="wrap"><p>{t["figcap"]}</p><ol class="zones">{zones}</ol></div></section>
 <section class="hero-facts"><div class="wrap"><div class="facts" id="facts"></div></div></section>
 <section class="block"><div class="wrap"><div class="head"><h2>{t["explore"]}</h2></div><div class="explore">{tiles}</div></div></section>'''
     if key == "about":
